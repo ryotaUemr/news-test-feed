@@ -5,6 +5,10 @@
     "U0": {
       "rev": "U0-20261214T122545Z",
       "builtAt": "2026-12-14T12:25:45Z"
+    },
+    "U1": {
+      "rev": "U1-20261214T165218Z",
+      "builtAt": "2026-12-14T16:52:18Z"
     }
   },
   "items": [
@@ -47,6 +51,46 @@
       "link": "https://ryotauemr.github.io/news-test-feed/items/S-D.html",
       "ownPage": true,
       "published": "2026-12-14T10:25:45Z"
+    },
+    {
+      "id": "T1",
+      "def": "T1",
+      "feed": "a",
+      "stage": "U1",
+      "title": "[TEST] 架空のテスト記事 T1",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/T1.html",
+      "ownPage": true,
+      "published": "2026-12-14T16:42:18Z"
+    },
+    {
+      "id": "T2",
+      "def": "T2",
+      "feed": "a",
+      "stage": "U1",
+      "title": "[TEST] 架空のテスト記事 T2",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/T2.html",
+      "ownPage": true,
+      "published": "2026-12-13T14:52:18Z"
+    },
+    {
+      "id": "T3",
+      "def": "T3",
+      "feed": "a",
+      "stage": "U1",
+      "title": "[TEST] 架空のテスト記事 T3",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/T3.html",
+      "ownPage": true,
+      "published": "2026-12-13T18:52:18Z"
+    },
+    {
+      "id": "T4",
+      "def": "T4",
+      "feed": "a",
+      "stage": "U1",
+      "title": "[TEST] [偽のリンク](https://example.com) **太字** _斜体_ ~~取消~~ `コード` \\ @everyone @here <@000000000000000001> <@&000000000000000002> <#000000000000000003> A&B <b>",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/T4.html",
+      "ownPage": true,
+      "published": "2026-12-14T16:47:18Z"
     }
   ]
 }
