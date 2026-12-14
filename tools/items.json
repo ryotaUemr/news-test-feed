@@ -1,0 +1,52 @@
+{
+  "base": "https://ryotauemr.github.io/news-test-feed",
+  "tagAuthority": "ryotauemr.github.io,2026",
+  "stages": {
+    "U0": {
+      "rev": "U0-20261214T122545Z",
+      "builtAt": "2026-12-14T12:25:45Z"
+    }
+  },
+  "items": [
+    {
+      "id": "S-A",
+      "def": "S-A",
+      "feed": "a",
+      "stage": "U0",
+      "title": "[TEST] 架空のテスト記事 S-A",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/S-A.html",
+      "ownPage": true,
+      "published": "2026-12-14T10:25:45Z"
+    },
+    {
+      "id": "S-B",
+      "def": "S-B",
+      "feed": "b",
+      "stage": "U0",
+      "title": "[TEST] 架空のテスト記事 S-B",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/S-B.html",
+      "ownPage": true,
+      "published": "2026-12-14T10:25:45Z"
+    },
+    {
+      "id": "S-C",
+      "def": "S-C",
+      "feed": "c",
+      "stage": "U0",
+      "title": "[TEST] 架空のテスト記事 S-C",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/S-C.html",
+      "ownPage": true,
+      "published": "2026-12-14T10:25:45Z"
+    },
+    {
+      "id": "S-D",
+      "def": "S-D",
+      "feed": "d",
+      "stage": "U0",
+      "title": "[TEST] 架空のテスト記事 S-D",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/S-D.html",
+      "ownPage": true,
+      "published": "2026-12-14T10:25:45Z"
+    }
+  ]
+}
