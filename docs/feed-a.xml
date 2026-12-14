@@ -2,11 +2,25 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>tag:ryotauemr.github.io,2026:news-test-feed:feed-a</id>
   <title type="text">[TEST] Dummy feed A (fictional articles only)</title>
-  <subtitle type="text">rev=U2-20261214T170905Z</subtitle>
-  <updated>2026-12-14T17:09:05Z</updated>
+  <subtitle type="text">rev=U3-20261214T180500Z</subtitle>
+  <updated>2026-12-14T18:05:00Z</updated>
   <author><name>news-test-feed</name></author>
   <link rel="self" type="application/atom+xml" href="https://ryotauemr.github.io/news-test-feed/feed-a.xml"/>
   <link rel="alternate" type="text/html" href="https://ryotauemr.github.io/news-test-feed/"/>
+  <entry>
+    <id>tag:ryotauemr.github.io,2026:news-test-feed:item:P2</id>
+    <title type="text">[TEST] 架空のテスト記事 P2</title>
+    <link rel="alternate" type="text/html" href="https://ryotauemr.github.io/news-test-feed/items/P2.html"/>
+    <published>2026-12-14T18:04:00Z</published>
+    <updated>2026-12-14T18:04:00Z</updated>
+  </entry>
+  <entry>
+    <id>tag:ryotauemr.github.io,2026:news-test-feed:item:P1</id>
+    <title type="text">[TEST] 架空のテスト記事 P1</title>
+    <link rel="alternate" type="text/html" href="https://ryotauemr.github.io/news-test-feed/items/P1.html"/>
+    <published>2026-12-14T18:03:00Z</published>
+    <updated>2026-12-14T18:03:00Z</updated>
+  </entry>
   <entry>
     <id>tag:ryotauemr.github.io,2026:news-test-feed:item:T4</id>
     <title type="text">[TEST] [偽のリンク](https://example.com) **太字** _斜体_ ~~取消~~ `コード` \ @everyone @here &lt;@000000000000000001&gt; &lt;@&amp;000000000000000002&gt; &lt;#000000000000000003&gt; A&amp;B &lt;b&gt;</title>
@@ -41,6 +55,13 @@
     <link rel="alternate" type="text/html" href="https://ryotauemr.github.io/news-test-feed/items/T3.html"/>
     <published>2026-12-13T18:52:18Z</published>
     <updated>2026-12-13T18:52:18Z</updated>
+  </entry>
+  <entry>
+    <id>tag:ryotauemr.github.io,2026:news-test-feed:item:P0</id>
+    <title type="text">[TEST] 架空のテスト記事 P0</title>
+    <link rel="alternate" type="text/html" href="https://ryotauemr.github.io/news-test-feed/items/P0.html"/>
+    <published>2026-12-13T16:05:00Z</published>
+    <updated>2026-12-13T16:05:00Z</updated>
   </entry>
   <entry>
     <id>tag:ryotauemr.github.io,2026:news-test-feed:item:T2</id>

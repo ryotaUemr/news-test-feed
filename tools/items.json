@@ -13,6 +13,10 @@
     "U2": {
       "rev": "U2-20261214T170905Z",
       "builtAt": "2026-12-14T17:09:05Z"
+    },
+    "U3": {
+      "rev": "U3-20261214T180500Z",
+      "builtAt": "2026-12-14T18:05:00Z"
     }
   },
   "items": [
@@ -155,6 +159,46 @@
       "link": "https://ryotauemr.github.io/news-test-feed/items/Y1.html",
       "ownPage": true,
       "published": "2026-12-14T17:04:05Z"
+    },
+    {
+      "id": "P1",
+      "def": "P1",
+      "feed": "a",
+      "stage": "U3",
+      "title": "[TEST] 架空のテスト記事 P1",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/P1.html",
+      "ownPage": true,
+      "published": "2026-12-14T18:03:00Z"
+    },
+    {
+      "id": "P2",
+      "def": "P2",
+      "feed": "a",
+      "stage": "U3",
+      "title": "[TEST] 架空のテスト記事 P2",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/P2.html",
+      "ownPage": true,
+      "published": "2026-12-14T18:04:00Z"
+    },
+    {
+      "id": "P0",
+      "def": "P0",
+      "feed": "a",
+      "stage": "U3",
+      "title": "[TEST] 架空のテスト記事 P0",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/P0.html",
+      "ownPage": true,
+      "published": "2026-12-13T16:05:00Z"
+    },
+    {
+      "id": "X3",
+      "def": "X3",
+      "feed": "c",
+      "stage": "U3",
+      "title": "[TEST] 架空のテスト記事 X3",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/X3.html",
+      "ownPage": true,
+      "published": "2026-12-14T18:02:00Z"
     }
   ]
 }

@@ -2,11 +2,18 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>tag:ryotauemr.github.io,2026:news-test-feed:feed-c</id>
   <title type="text">[TEST] Dummy feed C (fictional articles only)</title>
-  <subtitle type="text">rev=U2-20261214T170905Z</subtitle>
-  <updated>2026-12-14T17:09:05Z</updated>
+  <subtitle type="text">rev=U3-20261214T180500Z</subtitle>
+  <updated>2026-12-14T18:05:00Z</updated>
   <author><name>news-test-feed</name></author>
   <link rel="self" type="application/atom+xml" href="https://ryotauemr.github.io/news-test-feed/feed-c.xml"/>
   <link rel="alternate" type="text/html" href="https://ryotauemr.github.io/news-test-feed/"/>
+  <entry>
+    <id>tag:ryotauemr.github.io,2026:news-test-feed:item:X3</id>
+    <title type="text">[TEST] 架空のテスト記事 X3</title>
+    <link rel="alternate" type="text/html" href="https://ryotauemr.github.io/news-test-feed/items/X3.html"/>
+    <published>2026-12-14T18:02:00Z</published>
+    <updated>2026-12-14T18:02:00Z</updated>
+  </entry>
   <entry>
     <id>tag:ryotauemr.github.io,2026:news-test-feed:item:X2</id>
     <title type="text">[TEST] 架空のテスト記事 X2</title>
