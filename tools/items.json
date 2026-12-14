@@ -9,6 +9,10 @@
     "U1": {
       "rev": "U1-20261214T165218Z",
       "builtAt": "2026-12-14T16:52:18Z"
+    },
+    "U2": {
+      "rev": "U2-20261214T170905Z",
+      "builtAt": "2026-12-14T17:09:05Z"
     }
   },
   "items": [
@@ -91,6 +95,66 @@
       "link": "https://ryotauemr.github.io/news-test-feed/items/T4.html",
       "ownPage": true,
       "published": "2026-12-14T16:47:18Z"
+    },
+    {
+      "id": "T5",
+      "def": "T5",
+      "feed": "a",
+      "stage": "U2",
+      "title": "[TEST] 架空のテスト記事 T5",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/T5.html",
+      "ownPage": true,
+      "published": "2026-12-14T16:39:05Z"
+    },
+    {
+      "id": "B-T1",
+      "def": "B-T1",
+      "feed": "b",
+      "stage": "U2",
+      "title": "[TEST] 架空のテスト記事 B-T1",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/T1.html?utm_source=test#b",
+      "ownPage": false,
+      "published": "2026-12-14T16:59:05Z"
+    },
+    {
+      "id": "B-SA",
+      "def": "B-SA",
+      "feed": "b",
+      "stage": "U2",
+      "title": "[TEST] 架空のテスト記事 B-SA",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/S-A.html#b",
+      "ownPage": false,
+      "published": "2026-12-14T16:59:05Z"
+    },
+    {
+      "id": "X1",
+      "def": "X1",
+      "feed": "c",
+      "stage": "U2",
+      "title": "[TEST] 架空のテスト記事 X1",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/X1.html",
+      "ownPage": true,
+      "published": "2026-12-14T17:04:05Z"
+    },
+    {
+      "id": "X2",
+      "def": "X2",
+      "feed": "c",
+      "stage": "U2",
+      "title": "[TEST] 架空のテスト記事 X2",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/X2.html",
+      "ownPage": true,
+      "published": "2026-12-14T17:04:05Z"
+    },
+    {
+      "id": "Y1",
+      "def": "Y1",
+      "feed": "d",
+      "stage": "U2",
+      "title": "[TEST] 架空のテスト記事 Y1",
+      "link": "https://ryotauemr.github.io/news-test-feed/items/Y1.html",
+      "ownPage": true,
+      "published": "2026-12-14T17:04:05Z"
     }
   ]
 }

@@ -2,8 +2,8 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>tag:ryotauemr.github.io,2026:news-test-feed:feed-a</id>
   <title type="text">[TEST] Dummy feed A (fictional articles only)</title>
-  <subtitle type="text">rev=U1-20261214T165218Z</subtitle>
-  <updated>2026-12-14T16:52:18Z</updated>
+  <subtitle type="text">rev=U2-20261214T170905Z</subtitle>
+  <updated>2026-12-14T17:09:05Z</updated>
   <author><name>news-test-feed</name></author>
   <link rel="self" type="application/atom+xml" href="https://ryotauemr.github.io/news-test-feed/feed-a.xml"/>
   <link rel="alternate" type="text/html" href="https://ryotauemr.github.io/news-test-feed/"/>
@@ -20,6 +20,13 @@
     <link rel="alternate" type="text/html" href="https://ryotauemr.github.io/news-test-feed/items/T1.html"/>
     <published>2026-12-14T16:42:18Z</published>
     <updated>2026-12-14T16:42:18Z</updated>
+  </entry>
+  <entry>
+    <id>tag:ryotauemr.github.io,2026:news-test-feed:item:T5</id>
+    <title type="text">[TEST] 架空のテスト記事 T5</title>
+    <link rel="alternate" type="text/html" href="https://ryotauemr.github.io/news-test-feed/items/T5.html"/>
+    <published>2026-12-14T16:39:05Z</published>
+    <updated>2026-12-14T16:39:05Z</updated>
   </entry>
   <entry>
     <id>tag:ryotauemr.github.io,2026:news-test-feed:item:S-A</id>
