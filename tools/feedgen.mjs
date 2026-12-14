@@ -226,6 +226,29 @@ function newItem(state, definition, id, stage, now) {
   };
 }
 
+/** Fails (before any file is written) if the articles to publish are inconsistent. */
+function checkConsistency(state, target) {
+  const ids = new Set();
+  const pages = new Set();
+  for (const item of state.items) {
+    if (ids.has(item.id)) fail(`internal error: duplicate article id ${item.id}`);
+    ids.add(item.id);
+    if (stageIndex(item.stage) > target) fail(`internal error: ${item.id} is beyond the stage`);
+    if (item.ownPage) {
+      if (item.link !== pageUrl(state.base, item.id)) fail(`internal error: ${item.id} link`);
+      if (pages.has(item.link)) fail(`internal error: duplicate page URL for ${item.id}`);
+      pages.add(item.link);
+    }
+  }
+  for (const definition of ALL_DEFS.values()) {
+    if (definition.linkOf === undefined || !state.items.some((i) => i.def === definition.def)) continue;
+    const expected = `${latestOf(state, definition.linkOf).link}${definition.suffix}`;
+    if (latestOf(state, definition.def).link !== expected) {
+      fail(`${definition.def} would not link to the newest ${definition.linkOf}; reissue ${definition.linkOf}`);
+    }
+  }
+}
+
 function itemsUpTo(state, stage) {
   const max = stageIndex(stage);
   return state.items.filter((i) => stageIndex(i.stage) <= max);
@@ -303,22 +326,38 @@ function build(options) {
   const previous = latest >= 0 ? Date.parse(state.stages[STAGES[latest]].builtAt) : -Infinity;
   if (now.getTime() < previous) fail('--now is earlier than the previous build');
 
-  const added = [];
-  for (const definition of DEFINITIONS[stage]) {
-    if (state.items.some((i) => i.def === definition.def)) continue; // already fixed
-    const item = newItem(state, definition, definition.def, stage, now);
-    state.items.push(item);
-    added.push(item.id);
-  }
+  // Reissue (3.2 of the test plan): a new article with a new id/URL; existing articles never change.
+  // Reissuing a referenced article (T1, S-A) also reissues its existing duplicate-test articles
+  // (B-T1, B-SA), so their links follow the newest referenced article. The processing order is
+  // fixed (referenced -> new articles of the stage -> duplicate-test), independent of argument order.
+  const existed = new Set(state.items.map((i) => i.def));
+  const reissue = new Set();
   for (const def of options.reissue ?? []) {
     const definition = ALL_DEFS.get(def) ?? fail(`unknown article to reissue: ${def}`);
     if (stageIndex(definition.stage) > target) fail(`${def} does not exist up to ${stage}`);
-    const count = state.items.filter((i) => i.def === def).length;
-    if (count === 0) fail(`${def} has not been built yet`);
-    const item = newItem(state, definition, `${def}-r${count}`, stage, now);
+    if (!existed.has(def)) fail(`${def} has not been built yet (build its stage first)`);
+    reissue.add(def);
+  }
+  for (const def of [...reissue]) {
+    for (const dependent of ALL_DEFS.values()) {
+      if (dependent.linkOf === def && existed.has(dependent.def)) reissue.add(dependent.def);
+    }
+  }
+  const added = [];
+  const addItem = (definition, id) => {
+    const item = newItem(state, definition, id, stage, now);
     state.items.push(item);
     added.push(item.id);
+  };
+  const reissueOf = (definition) =>
+    addItem(definition, `${definition.def}-r${state.items.filter((i) => i.def === definition.def).length}`);
+  const ordered = [...ALL_DEFS.values()].filter((d) => reissue.has(d.def));
+  for (const definition of ordered.filter((d) => d.linkOf === undefined)) reissueOf(definition);
+  for (const definition of DEFINITIONS[stage]) {
+    if (!existed.has(definition.def)) addItem(definition, definition.def);
   }
+  for (const definition of ordered.filter((d) => d.linkOf !== undefined)) reissueOf(definition);
+  checkConsistency(state, target); // before writing any file
 
   const rev = `${stage}-${revStamp(now)}`;
   state.stages[stage] = { rev, builtAt: isoUtc(now) };
@@ -358,6 +397,7 @@ const XML_TYPES = new Set([
 const MAX_BODY = 1024 * 1024;
 const RETRY_MS = 30 * 1000;
 const TIMEOUT_MS = 15 * MINUTE;
+const FETCH_TIMEOUT_MS = 20 * 1000;
 const SAME_HOST_GAP_MS = 3000;
 
 function decodeXmlText(text) {
@@ -434,9 +474,14 @@ function inspectFeed(body, expectedRev, expectedItems, problems) {
   };
 }
 
-async function fetchFeed(url) {
+class DeadlineError extends Error {}
+
+/** Fetches one feed. The timeout is the shorter of 20 s and the time left before the deadline. */
+async function fetchFeed(url, deadline) {
+  const timeout = Math.min(FETCH_TIMEOUT_MS, deadline - Date.now());
+  if (timeout <= 0) throw new DeadlineError('deadline reached before the request');
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 20 * 1000);
+  const timer = setTimeout(() => controller.abort(), timeout);
   try {
     const response = await fetch(url, {
       redirect: 'manual',
@@ -454,6 +499,11 @@ async function fetchFeed(url) {
       lastModified: response.headers.get('last-modified') !== null,
       body: buffer.toString('utf8'),
     };
+  } catch (error) {
+    if (controller.signal.aborted && Date.now() >= deadline) {
+      throw new DeadlineError('deadline reached during the request');
+    }
+    throw error;
   } finally {
     clearTimeout(timer);
   }
@@ -461,12 +511,18 @@ async function fetchFeed(url) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function checkOnce(state, base, rev, stage) {
+/** Checks the 4 feeds once. Stops (timedOut) instead of starting a request or a wait past the deadline. */
+async function checkOnce(state, base, rev, stage, deadline) {
   const included = itemsUpTo(state, stage);
   const order = new Map(state.items.map((i, index) => [i.id, index]));
   const results = [];
   for (const [index, feed] of FEEDS.entries()) {
-    if (index > 0) await sleep(SAME_HOST_GAP_MS);
+    if (index > 0) {
+      if (deadline - Date.now() < SAME_HOST_GAP_MS) {
+        return { results, timedOut: 'deadline reached (no time left for the 3 s interval)' };
+      }
+      await sleep(SAME_HOST_GAP_MS);
+    }
     const url = `${base}/feed-${feed}.xml`;
     const expected = sortNewestFirst(
       included.filter((i) => i.feed === feed),
@@ -475,7 +531,7 @@ async function checkOnce(state, base, rev, stage) {
     const problems = [];
     let summary = { url };
     try {
-      const res = await fetchFeed(url);
+      const res = await fetchFeed(url, deadline);
       summary = {
         url,
         status: res.status,
@@ -491,11 +547,15 @@ async function checkOnce(state, base, rev, stage) {
       }
       if (res.status === 200) Object.assign(summary, inspectFeed(res.body, rev, expected, problems));
     } catch (error) {
+      if (error instanceof DeadlineError) {
+        results.push({ feed: `feed-${feed}.xml`, ok: false, problems: [error.message], url });
+        return { results, timedOut: error.message };
+      }
       problems.push(`fetch failed: ${error.name}`);
     }
     results.push({ feed: `feed-${feed}.xml`, ok: problems.length === 0, problems, ...summary });
   }
-  return results;
+  return { results, timedOut: Date.now() > deadline ? 'deadline passed during the check' : null };
 }
 
 async function verify(options) {
@@ -512,19 +572,23 @@ async function verify(options) {
     fail(`--rev does not match the last build of ${stage} in items.json`);
   }
 
-  const deadline = Date.now() + TIMEOUT_MS;
+  const deadline = Date.now() + TIMEOUT_MS; // fixed for the whole verify
+  const timeout = (attempt, reason) => {
+    process.stdout.write(
+      `${JSON.stringify({ result: 'failed', rev, attempt, reason: `timeout (15 min): ${reason}` })}\n`,
+    );
+    process.exitCode = 1;
+  };
   for (let attempt = 1; ; attempt += 1) {
-    const results = await checkOnce(state, base, rev, stage);
-    const ok = results.every((r) => r.ok);
+    const { results, timedOut } = await checkOnce(state, base, rev, stage, deadline);
     for (const r of results) process.stdout.write(`${JSON.stringify({ attempt, ...r })}\n`);
-    if (ok) {
+    if (timedOut !== null) return timeout(attempt, timedOut); // never OK after the deadline
+    if (results.every((r) => r.ok)) {
       process.stdout.write(`${JSON.stringify({ result: 'ok', rev, attempt })}\n`);
       return;
     }
-    if (Date.now() + RETRY_MS > deadline) {
-      process.stdout.write(`${JSON.stringify({ result: 'failed', rev, attempt })}\n`);
-      process.exitCode = 1;
-      return;
+    if (deadline - Date.now() < RETRY_MS) {
+      return timeout(attempt, 'no time left for the next attempt (30 s wait)');
     }
     await sleep(RETRY_MS);
   }
